@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Série de préparation à l'examen de TP — corrigé</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+/* Disposition : console à deux volets — rail des exercices à gauche, colonne de
+   travail à droite ; au format téléphone le rail devient une barre de pastilles. */
+:root {
+  --bleu:        #2A5B7F;   /* charte M235 — titres, rail, filets        */
+  --sarcelle:    #2E8B79;   /* charte M235 assombrie pour le texte       */
+  --vert:        #5E7A18;   /* charte M235 assombrie — solution retenue  */
+  --prune:       #B03F60;   /* erreurs fréquentes                        */
+  --encre:       #16242E;
+  --encre-douce: #51616C;
+  --fond:        #FBFCFD;
+  --carte:       #FFFFFF;
+  --surface:     #F1F6F9;   /* neutre biaisé vers le bleu de la charte   */
+  --filet:       #D6E3EC;
+  --code-fond:   #F4F8FA;
+  --code-filet:  #DCE8F0;
+  --ombre:       0 1px 2px rgba(22, 36, 46, .06), 0 8px 24px rgba(22, 36, 46, .05);
+  --bandeau:     #2A5B7F;   /* reste foncé en mode sombre                */
+  --sur-bleu:    #FFFFFF;   /* texte posé sur un fond var(--bleu)        */
+
+  --syn-mot:     #C0392B;
+  --syn-natif:   #6F42C1;
+  --syn-texte:   #0B4F8A;
+  --syn-note:    #67757F;
+  --syn-nombre:  #1A6FAF;
+
+  --titre: "Zilla Slab", Rockwell, Georgia, serif;
+  --corps: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --mono: Consolas, "JetBrains Mono", ui-monospace, "Courier New", monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bleu: #7FB8DC; --sarcelle: #5BC9B2; --vert: #A8CE4F; --prune: #E8849E;
+    --encre: #E6EDF2; --encre-douce: #9FB0BC;
+    --fond: #0E1A22; --carte: #15242E; --surface: #1A2C38; --filet: #2A4050;
+    --code-fond: #101E27; --code-filet: #263B49;
+    --ombre: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+    --syn-mot: #FF8A7A; --syn-natif: #C5A3F5; --syn-texte: #8FD0FF;
+    --syn-note: #7A8B96; --syn-nombre: #7FC4F5;
+    --bandeau: #1D3F58; --sur-bleu: #0E1A22;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bleu: #7FB8DC; --sarcelle: #5BC9B2; --vert: #A8CE4F; --prune: #E8849E;
+  --encre: #E6EDF2; --encre-douce: #9FB0BC;
+  --fond: #0E1A22; --carte: #15242E; --surface: #1A2C38; --filet: #2A4050;
+  --code-fond: #101E27; --code-filet: #263B49;
+  --ombre: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.3);
+  --syn-mot: #FF8A7A; --syn-natif: #C5A3F5; --syn-texte: #8FD0FF;
+  --syn-note: #7A8B96; --syn-nombre: #7FC4F5;
+  --bandeau: #1D3F58; --sur-bleu: #0E1A22;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0; background: var(--fond); color: var(--encre);
+  font-family: var(--corps); font-size: 16px; line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+h1, h2, h3, h4 { font-family: var(--titre); text-wrap: balance; margin: 0; }
+/* Les ligatures de programmation de JetBrains Mono dessinent `>=` en « ≥ »
+   et `!=` en « ≠ » : le texte reste juste, mais l'étudiant lit à l'écran un
+   opérateur qui n'existe pas en Python. Consolas n'en a pas ; la police de
+   repli, si. On les désactive pour que le rendu soit le même partout. */
+code, pre { font-family: var(--mono); font-variant-ligatures: none; }
+:focus-visible { outline: 2.5px solid var(--sarcelle); outline-offset: 2px; border-radius: 3px; }
+
+/* — bandeau — */
+.bandeau {
+  background: var(--bandeau); color: #fff;
+  padding-block: 18px 16px; padding-inline: 16px;
+}
+.bandeau-interieur { max-width: 1180px; margin: 0 auto; display: flex;
+  flex-wrap: wrap; gap: 12px 24px; align-items: baseline; }
+.bandeau h1 { font-size: clamp(1.25rem, 1rem + 1.2vw, 1.7rem); font-weight: 600;
+  letter-spacing: .01em; }
+.bandeau p { margin: 0; font-size: .86rem; opacity: .82; }
+.bandeau .module { font-family: var(--mono); font-size: .76rem;
+  letter-spacing: .08em; text-transform: uppercase; opacity: .7; }
+
+/* — mise en page — */
+.page { max-width: 1180px; margin: 0 auto; padding-inline: 16px;
+  padding-block: 20px 56px; display: grid; gap: 24px;
+  grid-template-columns: 236px minmax(0, 1fr); align-items: start; }
+@media (max-width: 860px) { .page { grid-template-columns: minmax(0, 1fr); } }
+
+/* — rail — */
+.rail { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 860px) { .rail { position: static; } }
+.rail-groupe + .rail-groupe { margin-top: 18px; }
+.rail-titre { font-family: var(--mono); font-size: .68rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--encre-douce); margin-bottom: 7px; }
+.rail-liste { display: flex; flex-direction: column; gap: 3px; }
+@media (max-width: 860px) {
+  .rail-liste { flex-direction: row; flex-wrap: wrap; }
+  .rail-groupe + .rail-groupe { margin-top: 10px; }
+}
+.onglet {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  font: inherit; font-size: .91rem; text-align: left; cursor: pointer;
+  background: none; border: 1px solid transparent; border-radius: 7px;
+  padding: 6px 10px; color: var(--encre);
+}
+.onglet:hover { background: var(--surface); }
+.onglet[aria-current="true"] { background: var(--bleu); color: var(--sur-bleu);
+  border-color: var(--bleu); }
+.onglet .cle { font-family: var(--mono); font-size: .78rem; font-weight: 600;
+  min-width: 1.6em; }
+.onglet .pastille { margin-left: auto; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--vert); opacity: 0; flex: none; }
+.onglet.vu .pastille { opacity: 1; }
+@media (max-width: 860px) { .onglet { width: auto; } .onglet .pastille { margin-left: 4px; } }
+
+/* — colonne de travail — */
+.travail { min-width: 0; display: flex; flex-direction: column; gap: 18px; }
+.chapeau { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: baseline;
+  justify-content: space-between; }
+.chapeau h2 { font-size: clamp(1.15rem, 1rem + .9vw, 1.5rem); color: var(--bleu);
+  font-weight: 600; }
+.chapeau .partie { font-family: var(--mono); font-size: .72rem; letter-spacing: .09em;
+  text-transform: uppercase; color: var(--encre-douce); display: block;
+  margin-bottom: 2px; }
+
+.bouton-plat { font: inherit; font-size: .84rem; cursor: pointer;
+  background: var(--carte); color: var(--bleu); border: 1px solid var(--filet);
+  border-radius: 7px; padding: 5px 12px; }
+.bouton-plat:hover { background: var(--surface); }
+
+.enonce { background: var(--surface); border: 1px solid var(--filet);
+  border-radius: 10px; padding: 14px 16px; }
+.enonce p { margin: 0 0 10px; }
+.enonce p:last-child { margin-bottom: 0; }
+
+.question { background: var(--carte); border: 1px solid var(--filet);
+  border-radius: 10px; box-shadow: var(--ombre); overflow: hidden; }
+.question-tete { display: flex; gap: 12px; align-items: flex-start;
+  padding: 13px 16px; }
+.question-tete .ref { font-family: var(--mono); font-weight: 600;
+  color: var(--sarcelle); flex: none; padding-top: 1px; }
+.question-tete .texte { min-width: 0; flex: 1; }
+.devoiler { font: inherit; font-size: .84rem; cursor: pointer; flex: none;
+  background: var(--bleu); color: var(--sur-bleu); border: 1px solid var(--bleu);
+  border-radius: 7px; padding: 5px 12px; white-space: nowrap; }
+.devoiler[aria-expanded="true"] { background: var(--carte); color: var(--bleu); }
+@media (max-width: 560px) {
+  .question-tete { flex-wrap: wrap; }
+  .devoiler { width: 100%; }
+}
+.correction { border-top: 1px solid var(--filet); padding: 14px 16px 16px;
+  display: flex; flex-direction: column; gap: 14px; }
+@media (prefers-reduced-motion: no-preference) {
+  .correction { animation: apparait .22s ease-out; }
+  @keyframes apparait { from { opacity: 0; transform: translateY(-3px); } }
+}
+
+.reponse { border-left: 3px solid var(--vert); padding-left: 13px; }
+.reponse .etiquette { font-family: var(--mono); font-size: .68rem;
+  letter-spacing: .1em; text-transform: uppercase; color: var(--vert);
+  font-weight: 600; display: block; margin-bottom: 4px; }
+.reponse p { margin: 0 0 8px; white-space: pre-line; }
+.reponse p:last-child { margin-bottom: 0; }
+
+.sous-titre { font-family: var(--mono); font-size: .7rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--encre-douce); font-weight: 600;
+  display: flex; align-items: center; gap: 9px; }
+.sous-titre::after { content: ""; flex: 1; height: 1px; background: var(--filet); }
+
+.lot { display: flex; flex-direction: column; gap: 10px; }
+.fiche { border: 1px solid var(--filet); border-radius: 9px; overflow: hidden;
+  background: var(--carte); }
+.fiche-tete { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: center;
+  padding: 9px 13px; background: var(--surface);
+  border-bottom: 1px solid var(--filet); }
+.fiche-tete h4 { font-size: .95rem; font-weight: 600; min-width: 0; }
+.verdict { font-family: var(--mono); font-size: .66rem; letter-spacing: .07em;
+  text-transform: uppercase; font-weight: 600; padding: 2px 8px;
+  border-radius: 999px; border: 1px solid currentColor; flex: none; }
+.v-retenue  { color: var(--vert); }
+.v-ok       { color: var(--sarcelle); }
+.v-eviter   { color: var(--prune); }
+.v-expert   { color: var(--bleu); }
+.fiche-corps { padding: 11px 13px; display: flex; flex-direction: column; gap: 9px; }
+.fiche-corps p { margin: 0; }
+.fiche.erreur { border-color: color-mix(in srgb, var(--prune) 38%, var(--filet)); }
+.fiche.erreur .fiche-tete { background: color-mix(in srgb, var(--prune) 8%, var(--carte)); }
+
+.ligne-diag { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 10px;
+  font-size: .91rem; }
+.ligne-diag dt { font-family: var(--mono); font-size: .72rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--encre-douce); padding-top: 3px; }
+.ligne-diag dd { margin: 0; min-width: 0; }
+
+pre.code { margin: 0; background: var(--code-fond); border: 1px solid var(--code-filet);
+  border-radius: 7px; padding: 10px 12px; overflow-x: auto;
+  font-size: .845rem; line-height: 1.55; tab-size: 4; }
+pre.code.sortie { background: var(--surface); color: var(--encre-douce); }
+.k { color: var(--syn-mot); } .n { color: var(--syn-natif); }
+.s { color: var(--syn-texte); } .c { color: var(--syn-note); font-style: italic; }
+.d { color: var(--syn-nombre); }
+code.ligne { background: var(--surface); border: 1px solid var(--filet);
+  border-radius: 4px; padding: .5px 5px; font-size: .88em; }
+
+table.pile { width: 100%; border-collapse: collapse; font-size: .88rem; }
+table.pile th, table.pile td { border: 1px solid var(--filet); padding: 6px 10px;
+  text-align: left; }
+table.pile th { background: var(--surface); font-family: var(--mono);
+  font-size: .72rem; letter-spacing: .05em; text-transform: uppercase;
+  color: var(--encre-douce); font-weight: 600; }
+table.pile td:first-child, table.pile td:last-child { font-family: var(--mono);
+  font-variant-numeric: tabular-nums; }
+.table-enveloppe { overflow-x: auto; }
+
+.pied { max-width: 1180px; margin: 0 auto; padding-inline: 16px;
+  padding-block: 0 40px; color: var(--encre-douce); font-size: .82rem; }
+.pied p { margin: 0; }
+</style>
+</head>
+<body>
+
+<header class="bandeau">
+  <div class="bandeau-interieur">
+    <div>
+      <span class="module">Programmation avancée en Python</span>
+      <h1>Préparation à l'examen de TP — corrigé</h1>
+    </div>
+    <p>Cherchez d'abord, puis dévoilez la correction. Le corrigé simulé, distribué avec celui-ci, fait tourner chaque code.</p>
+  </div>
+</header>
+
+<main class="page">
+  <nav class="rail" id="rail" aria-label="Questions de la série"></nav>
+  <section class="travail" id="travail" aria-live="polite"></section>
+</main>
+
+<footer class="pied">
+  <p>École Supérieure Mohammed VI d'Ingénieurs en Sciences de la Santé — UM6SS.</p>
+</footer>
+
+<script>
+/* ------------------------------------------------------------------ *
+ *  Coloration syntaxique Python — segmentation puis échappement.
+ *  On tokenise la chaîne brute, puis on échappe chaque segment : faire
+ *  l'inverse ferait correspondre les motifs à l'intérieur des entités.
+ * ------------------------------------------------------------------ */
+const MOTS = new Set(("False None True and as assert async await break class " +
+  "continue def del elif else except finally for from global if import in is " +
+  "lambda nonlocal not or pass raise return try while with yield").split(" "));
+const NATIFS = new Set(("abs all any bool dict enumerate filter float frozenset " +
+  "hash int isinstance len list map max min print range repr reversed round set " +
+  "sorted str sum tuple type zip").split(" "));
+const JETON = /(#[^\n]*)|("""[\s\S]*?"""|'''[\s\S]*?'''|"[^"\n]*"|'[^'\n]*')|(\b\d+\.?\d*\b)|([A-Za-z_]\w*)/g;
+
+function echapper(t) {
+  return t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function colorer(source) {
+  let sortie = "", position = 0, m;
+  JETON.lastIndex = 0;
+  while ((m = JETON.exec(source)) !== null) {
+    sortie += echapper(source.slice(position, m.index));
+    const [tout, note, texte, nombre, mot] = m;
+    if (note !== undefined)        sortie += '<span class="c">' + echapper(tout) + "</span>";
+    else if (texte !== undefined)  sortie += '<span class="s">' + echapper(tout) + "</span>";
+    else if (nombre !== undefined) sortie += '<span class="d">' + echapper(tout) + "</span>";
+    else if (MOTS.has(mot))        sortie += '<span class="k">' + echapper(tout) + "</span>";
+    else if (NATIFS.has(mot))      sortie += '<span class="n">' + echapper(tout) + "</span>";
+    else                           sortie += echapper(tout);
+    position = m.index + tout.length;
+  }
+  return sortie + echapper(source.slice(position));
+}
+
+/* Texte enrichi minimal : `code` et **gras**, échappés. */
+function enrichir(t) {
+  return echapper(t)
+    .replace(/`([^`]+)`/g, '<code class="ligne">$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+}
+
+const bloc = (src, sortie) =>
+  '<pre class="code' + (sortie ? " sortie" : "") + '">' +
+  (sortie ? echapper(src) : colorer(src)) + "</pre>";
+
+/* ------------------------------------------------------------------ *
+ *  La série de préparation à l'examen de TP, nouvelle version. Toutes les sorties
+ *  ont été produites en exécutant le code sous Python 3.11, NumPy 2.4 et SciPy 1.17.
+ * ------------------------------------------------------------------ */
+const TD = [
+ {
+  "partie": "Partie A — Acquisition et nettoyage",
+  "exercices": [
+   {
+    "id": "qa1",
+    "titre": "A.1 — Lire une ligne",
+    "enonce": "L'automate écrit chaque mesure sous la forme `temps_h#concentration_mg_L`. Complétez `lire_mesure(ligne)`, qui rend le temps et la concentration d'une ligne propre, les deux en `float`.",
+    "questions": [
+     {
+      "ref": "",
+      "texte": "Donnez le code complété.",
+      "reponse": "Trois zones :\n- `ligne.split(\"#\")`, le découpage selon `#` ;\n- `float(parts[0])`, le temps ;\n- `float(parts[1])`, la concentration.",
+      "solutions": [
+       {
+        "verdict": "retenue",
+        "nom": "La fonction complétée",
+        "code": "def lire_mesure(ligne):\n    parts = ligne.split(\"#\")\n    temps = float(parts[0])\n    conctr = float(parts[1])\n    return temps, conctr",
+        "sortie": ">>> lire_mesure(\"2.0#11.0\")\n(2.0, 11.0)\n>>> lire_mesure(\"4.0#-1.0\")\n(4.0, -1.0)"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "qa2",
+    "titre": "A.2 — Charger le fichier",
+    "enonce": "Le fichier texte des mesures peut contenir des lignes vides et des commentaires commençant par `***`. Complétez `charger_mesures(chemin)`, qui rend deux vecteurs NumPy de `float` : les temps et les concentrations lus.",
+    "code": "*** Suivi pharmacocinétique - Patient 402\n0.0#0.0\n2.0#11.0\n\n4.0#-1.0\n6.0#12.2\n8.0#10.0",
+    "questions": [
+     {
+      "ref": "",
+      "texte": "Donnez le code complété.",
+      "reponse": "Six zones :\n- `open(chemin, \"r\", encoding=\"utf-8\") as f`, l'ouverture en lecture ;\n- `ligne.strip()` ;\n- `propre == \"\" or propre.startswith(\"***\")`, la ligne vide ou le commentaire ;\n- `propre`, la ligne passée à `lire_mesure` ;\n- `np.array`, deux fois, pour les deux vecteurs.",
+      "solutions": [
+       {
+        "verdict": "retenue",
+        "nom": "La fonction complétée",
+        "code": "def charger_mesures(chemin):\n    temps = []\n    concs = []\n    with open(chemin, \"r\", encoding=\"utf-8\") as f:\n        for ligne in f:\n            propre = ligne.strip()\n            if propre == \"\" or propre.startswith(\"***\"):\n                continue\n            t, c = lire_mesure(propre)\n            temps.append(t)\n            concs.append(c)\n    return np.array(temps), np.array(concs)",
+        "sortie": ">>> t_exp, c_exp = charger_mesures(\"mesures.txt\")\n>>> t_exp\narray([0., 2., 4., 6., 8.])\n>>> c_exp\narray([ 0. , 11. , -1. , 12.2, 10. ])"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "qa3",
+    "titre": "A.3 — Filtrer les mesures défectueuses",
+    "enonce": "Une mesure défectueuse vaut `-1.0`. Complétez `filtrer_valides(t_exp, c_exp)`, qui rend, par un masque booléen, les seuls instants et concentrations valides (`>= 0`), sans modifier les tableaux reçus.",
+    "questions": [
+     {
+      "ref": "",
+      "texte": "Donnez le code complété.",
+      "reponse": "Trois zones :\n- `>= 0`, le masque des concentrations valides ;\n- `masque`, pour garder les concentrations ;\n- `t_exp[masque]` : le **même** masque garde les temps correspondants.",
+      "solutions": [
+       {
+        "verdict": "retenue",
+        "nom": "Un masque, deux tableaux",
+        "code": "def filtrer_valides(t_exp, c_exp):\n    masque = c_exp >= 0\n    c_val = c_exp[masque]\n    t_val = t_exp[masque]\n    return t_val, c_val",
+        "sortie": ">>> t_exp, c_exp = charger_mesures(\"mesures.txt\")\n>>> t_val, c_val = filtrer_valides(t_exp, c_exp)\n>>> t_val\narray([0., 2., 6., 8.])\n>>> c_val\narray([ 0. , 11. , 12.2, 10. ])\n>>> c_exp\narray([ 0. , 11. , -1. , 12.2, 10. ])"
+       }
+      ],
+      "notes": [
+       "`> 0` écarterait à tort la mesure de l'instant 0, qui vaut 0.0 et qui est valide."
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "partie": "Partie B — Calibration",
+  "exercices": [
+   {
+    "id": "qb1",
+    "titre": "B.1 — Résoudre le système",
+    "enonce": "Les constantes kₐ et kₑ vérifient un système linéaire A·k = b. Complétez `calibrer_parametres(A, b)`, qui le résout avec NumPy. L'énoncé ne donne pas de valeurs : l'exemple ci-dessous a pour solution les constantes de la partie C.",
+    "questions": [
+     {
+      "ref": "",
+      "texte": "Donnez le code complété.",
+      "reponse": "Une zone : `np.linalg.solve(A, b)` — la matrice d'abord, le second membre ensuite.",
+      "solutions": [
+       {
+        "verdict": "retenue",
+        "nom": "np.linalg.solve",
+        "code": "def calibrer_parametres(A, b):\n    return np.linalg.solve(A, b)",
+        "sortie": ">>> A = np.array([[2.0, 1.0], [1.0, 3.0]])\n>>> b = np.array([0.8, 0.9])\n>>> k = calibrer_parametres(A, b)\n>>> k\narray([0.3, 0.2])"
+       },
+       {
+        "verdict": "ok",
+        "nom": "Par l'inverse",
+        "code": "def calibrer_parametres(A, b):\n    return np.linalg.inv(A) @ b",
+        "sortie": ">>> A = np.array([[2.0, 1.0], [1.0, 3.0]])\n>>> b = np.array([0.8, 0.9])\n>>> calibrer_parametres(A, b)\narray([0.3, 0.2])",
+        "texte": "Le même vecteur ; `solve` est préférable, qui ne calcule pas l'inverse."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "qb2",
+    "titre": "B.2 — Contrôler la calibration",
+    "enonce": "Complétez `calculer_residu_max(A, b, k)`, qui rend l'erreur résiduelle maximale, max(|A k − b|).",
+    "questions": [
+     {
+      "ref": "",
+      "texte": "Donnez le code complété.",
+      "reponse": "Deux zones : `@`, le produit matriciel ; `residu`, dont on prend la valeur absolue.",
+      "solutions": [
+       {
+        "verdict": "retenue",
+        "nom": "Le produit matriciel",
+        "code": "def calculer_residu_max(A, b, k):\n    residu = A @ k - b\n    return np.max(np.abs(residu))",
+        "sortie": ">>> A = np.array([[2.0, 1.0], [1.0, 3.0]])\n>>> b = np.array([0.8, 0.9])\n>>> k = calibrer_parametres(A, b)\n>>> print(calculer_residu_max(A, b, k) < 1e-12)\nTrue"
+       }
+      ],
+      "notes": [
+       "Le résidu vaut environ 1e-16 : l'écart dû aux arrondis des nombres flottants. La calibration est donc exacte, aux arrondis près."
+      ],
+      "erreurs": [
+       {
+        "nom": "Multiplier par *",
+        "code": "def calculer_residu_max(A, b, k):\n    residu = A * k - b\n    return np.max(np.abs(residu))",
+        "sortie": ">>> A = np.array([[2.0, 1.0], [1.0, 3.0]])\n>>> b = np.array([0.8, 0.9])\n>>> k = calibrer_parametres(A, b)\n>>> print(calculer_residu_max(A, b, k))\n0.7",
+        "cause": "`*` multiplie élément par élément, avec diffusion : chaque ligne de `A` est multipliée par `k`, sans somme. Le résidu vaut 0,7, comme si la calibration était fausse, alors que `k` est juste."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "partie": "Partie C — Résolution et visualisation",
+  "exercices": [
+   {
+    "id": "qc1",
+    "titre": "C.1 — La loi du modèle",
+    "enonce": "Avec kₐ = 0,3, kₑ = 0,2 et D₀ = 30, la loi s'écrit C′(t) = kₐ·D₀·e^(−kₐ·t) − kₑ·C(t). Complétez `modele(t, C)`.",
+    "questions": [
+     {
+      "ref": "",
+      "texte": "Donnez le code complété.",
+      "reponse": "Deux zones : `30 * np.exp(-0.3 * t)`, la dose et l'absorption ; `C`, l'élimination.",
+      "solutions": [
+       {
+        "verdict": "retenue",
+        "nom": "La loi",
+        "code": "def modele(t, C):\n    return 0.3 * 30 * np.exp(-0.3 * t) - 0.2 * C",
+        "sortie": ">>> print(modele(0, np.array([0.0])))\n[9.]\n>>> print(modele(2, np.array([11.0])))\n[2.73930472]"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "qc2",
+    "titre": "C.2 — Résoudre avec solve_ivp",
+    "enonce": "Complétez `simuler_modele(t_fin, step)`, qui résout l'équation entre 0 et `t_fin` inclus, avec un pas `step`, et rend le temps et la solution simulée.",
+    "questions": [
+     {
+      "ref": "",
+      "texte": "Donnez le code complété.",
+      "reponse": "Six zones :\n- `0, t_fin + step, step` : la fin d'`arange` est exclue, `t_fin + step` inclut `t_fin` ;\n- `modele`, la loi, sans l'appeler ;\n- `(0, t_fin)`, l'étendue ;\n- `[0]`, la valeur initiale dans une liste ;\n- `time`, les instants voulus ;\n- `res.t, res.y[0]`.",
+      "solutions": [
+       {
+        "verdict": "retenue",
+        "nom": "La fonction complétée",
+        "code": "def simuler_modele(t_fin, step):\n    time = np.arange(0, t_fin + step, step)\n    res = solve_ivp(modele, t_span=(0, t_fin), y0=[0], t_eval=time)\n    return res.t, res.y[0]",
+        "sortie": ">>> t_sim, c_sim = simuler_modele(10, 0.5)\n>>> len(t_sim)\n21\n>>> print(t_sim[-1])\n10.0\n>>> np.round(c_sim[::4], 3)\narray([ 0.   , 10.938, 13.332, 12.23 , 10.006,  7.699])"
+       }
+      ],
+      "notes": [
+       "Le `+ step` nous permet d'atteindre `t_fin`. Sans lui, on s'arrêtera avant."
+      ]
+     }
+    ]
+   },
+   {
+    "id": "qc3",
+    "titre": "C.3 — Synthèse et figure",
+    "enonce": "Complétez le programme qui charge et filtre les mesures, simule la concentration sur [0, 10] h avec un pas de 30 min, puis trace deux graphiques superposés : les concentrations — mesures, simulation, solution exacte — et l'écart entre la simulation et la solution exacte.",
+    "questions": [
+     {
+      "ref": "",
+      "texte": "Donnez le programme complété.",
+      "reponse": "Neuf zones :\n- `filtrer_valides(t_exp, c_exp)` ;\n- `simuler_modele(t_final, pas)` ;\n- `t_val`, `c_val` dans le premier tracé ;\n- `t_sim`, `c_sim` dans le deuxième ;\n- `t_sim` dans le troisième ;\n- `np.abs(c_sim - c_exact)`, l'écart ;\n- `plt.show()`.",
+      "solutions": [
+       {
+        "verdict": "retenue",
+        "nom": "Le programme complété",
+        "code": "t_exp, c_exp = charger_mesures(\"mesures.txt\")\nt_val, c_val = filtrer_valides(t_exp, c_exp)\nt_final, pas = 10, 0.5\nt_sim, c_sim = simuler_modele(t_final, pas)\nc_exact = C(t_sim)\n\n# --- Début de la visualisation ---\nfig, (ax1, ax2) = plt.subplots(2, 1, figsize=(9, 6), sharex=True)\n\n# --- Sous-figure 1 : Concentrations ---\nax1.plot(t_val, c_val, \"bo\", label=\"Données expérimentales valides\")\nax1.plot(t_sim, c_sim, \"ro\", label=\"Simulation solve_ivp\")\nax1.plot(t_sim, c_exact, label=\"Solution exacte\")\nax1.set_ylabel(\"Concentration (mg/L)\")\nax1.set_title(\"Comparaison des concentrations\")\nax1.legend()\n\n# --- Sous-figure 2 : Erreur numérique ---\nax2.plot(t_sim, np.abs(c_sim - c_exact), color=\"red\", label=\"Ecart entre les solutions simulée et exacte\")\nax2.set_xlabel(\"Temps (h)\")\nax2.set_ylabel(\"Écart (mg/L)\")\nax2.legend()\nplt.show()",
+        "sortie": ">>> print(round(float(np.max(np.abs(c_sim - c_exact))), 4))\n0.002"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+];
+
+/* ------------------------------------------------------------------ *
+ *  Mémoire locale — simple confort de lecture, jamais indispensable.
+ * ------------------------------------------------------------------ */
+const CLE = "m235-preparation-tp-corriges-vus";
+let vus = new Set();
+try {
+  const brut = localStorage.getItem(CLE);
+  if (brut) vus = new Set(JSON.parse(brut));
+} catch (e) { /* navigation privée, stockage bloqué : on continue sans */ }
+
+function memoriser() {
+  try { localStorage.setItem(CLE, JSON.stringify([...vus])); } catch (e) {}
+}
+
+/* ------------------------------------------------------------------ *
+ *  Rendu
+ * ------------------------------------------------------------------ */
+const rail = document.getElementById("rail");
+const travail = document.getElementById("travail");
+const tousExercices = TD.flatMap(p => p.exercices.map(e => ({ ...e, partie: p.partie })));
+
+function cleQuestion(ex, i) { return ex.id + "-" + i; }
+
+function exerciceVu(ex) {
+  return ex.questions.every((_, i) => vus.has(cleQuestion(ex, i)));
+}
+
+function construireRail() {
+  rail.innerHTML = TD.map(partie => `
+    <div class="rail-groupe">
+      <div class="rail-titre">${echapper(partie.partie.replace(/^Partie /, ""))}</div>
+      <div class="rail-liste">
+        ${partie.exercices.map(ex => `
+          <button class="onglet" type="button" data-cible="${ex.id}">
+            <span class="cle">${echapper(ex.titre.split(" — ")[0])}</span>
+            <span>${echapper(ex.titre.split(" — ")[1] || "")}</span>
+            <span class="pastille" aria-hidden="true"></span>
+          </button>`).join("")}
+      </div>
+    </div>`).join("");
+  rail.querySelectorAll(".onglet").forEach(b =>
+    b.addEventListener("click", () => afficher(b.dataset.cible, true)));
+}
+
+function fiche(item, estErreur) {
+  const classeVerdict = { retenue: "v-retenue", ok: "v-ok",
+                          eviter: "v-eviter", expert: "v-expert" }[item.verdict];
+  const libelle = { retenue: "à retenir", ok: "acceptable",
+                    eviter: "à éviter", expert: "pour aller plus loin" }[item.verdict];
+  return `
+    <article class="fiche${estErreur ? " erreur" : ""}">
+      <div class="fiche-tete">
+        <h4>${enrichir(item.nom || item.titre)}</h4>
+        ${estErreur
+          ? '<span class="verdict v-eviter">erreur fréquente</span>'
+          : (classeVerdict ? `<span class="verdict ${classeVerdict}">${libelle}</span>` : "")}
+      </div>
+      <div class="fiche-corps">
+        ${item.code ? bloc(item.code, false) : ""}
+        ${item.sortie ? bloc(item.sortie, true) : ""}
+        ${item.texte ? `<p>${enrichir(item.texte)}</p>` : ""}
+        ${item.cause ? `<dl class="ligne-diag"><dt>Pourquoi</dt><dd>${enrichir(item.cause)}</dd></dl>` : ""}
+      </div>
+    </article>`;
+}
+
+function tableau(p) {
+  return `<div class="table-enveloppe"><table class="pile">
+    <thead><tr>${p.entetes.map(h => `<th>${enrichir(h)}</th>`).join("")}</tr></thead>
+    <tbody>${p.lignes.map(l => `<tr>${l.map(c => `<td>${enrichir(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table></div>`;
+}
+
+function corpsCorrection(q) {
+  return `
+    <div class="reponse">
+      <span class="etiquette">Réponse</span>
+      <p>${enrichir(q.reponse)}</p>
+    </div>
+    ${q.sortie ? bloc(q.sortie, true) : ""}
+    ${q.pile ? tableau(q.pile) : ""}
+    ${(q.notes || []).map(n => `<p>${enrichir(n)}</p>`).join("")}
+    ${q.solutions && q.solutions.length ? `
+      <div class="sous-titre">Propositions de solution</div>
+      <div class="lot">${q.solutions.map(s => fiche(s, false)).join("")}</div>` : ""}
+    ${q.erreurs && q.erreurs.length ? `
+      <div class="sous-titre">Erreurs fréquentes</div>
+      <div class="lot">${q.erreurs.map(e => fiche(e, true)).join("")}</div>` : ""}`;
+}
+
+let courant = null;
+
+function afficher(id, deplacerFocus) {
+  const ex = tousExercices.find(e => e.id === id) || tousExercices[0];
+  courant = ex;
+  rail.querySelectorAll(".onglet").forEach(b =>
+    b.setAttribute("aria-current", String(b.dataset.cible === ex.id)));
+
+  travail.innerHTML = `
+    <div class="chapeau">
+      <div>
+        <span class="partie">${echapper(ex.partie)}</span>
+        <h2>${echapper(ex.titre)}</h2>
+      </div>
+      <button class="bouton-plat" type="button" id="tout">Tout afficher</button>
+    </div>
+    <div class="enonce">
+      <p>${enrichir(ex.enonce)}</p>
+      ${ex.code ? bloc(ex.code, false) : ""}
+    </div>
+    ${ex.questions.map((q, i) => {
+      const cle = cleQuestion(ex, i);
+      const ouvert = vus.has(cle);
+      return `
+      <article class="question" id="q-${cle}">
+        <div class="question-tete">
+          ${q.ref ? `<span class="ref">${echapper(q.ref)}</span>` : ""}
+          <div class="texte">${enrichir(q.texte)}</div>
+          <button class="devoiler" type="button" data-cle="${cle}"
+                  aria-expanded="${ouvert}" aria-controls="c-${cle}">
+            ${ouvert ? "Masquer" : "Afficher la correction"}
+          </button>
+        </div>
+        <div class="correction" id="c-${cle}" ${ouvert ? "" : "hidden"}>
+          ${corpsCorrection(q)}
+        </div>
+      </article>`;
+    }).join("")}`;
+
+  travail.querySelectorAll(".devoiler").forEach(b =>
+    b.addEventListener("click", () => basculer(b)));
+  document.getElementById("tout").addEventListener("click", toutAfficher);
+  majPastilles();
+  if (deplacerFocus) {
+    history.replaceState(null, "", "#" + ex.id);
+    travail.querySelector("h2").scrollIntoView({ block: "nearest" });
+  }
+}
+
+function basculer(bouton) {
+  const cle = bouton.dataset.cle;
+  const zone = document.getElementById("c-" + cle);
+  const ouvrir = zone.hidden;
+  zone.hidden = !ouvrir;
+  bouton.setAttribute("aria-expanded", String(ouvrir));
+  bouton.textContent = ouvrir ? "Masquer" : "Afficher la correction";
+  if (ouvrir) vus.add(cle); else vus.delete(cle);
+  memoriser();
+  majPastilles();
+}
+
+function toutAfficher() {
+  const boutons = [...travail.querySelectorAll(".devoiler")];
+  const toutOuvert = boutons.every(b => b.getAttribute("aria-expanded") === "true");
+  boutons.forEach(b => {
+    if ((b.getAttribute("aria-expanded") === "true") === toutOuvert) basculer(b);
+  });
+  document.getElementById("tout").textContent = toutOuvert ? "Tout afficher" : "Tout masquer";
+}
+
+function majPastilles() {
+  rail.querySelectorAll(".onglet").forEach(b => {
+    const ex = tousExercices.find(e => e.id === b.dataset.cible);
+    b.classList.toggle("vu", exerciceVu(ex));
+  });
+  const bouton = document.getElementById("tout");
+  if (bouton && courant) {
+    const boutons = [...travail.querySelectorAll(".devoiler")];
+    bouton.textContent = boutons.every(b => b.getAttribute("aria-expanded") === "true")
+      ? "Tout masquer" : "Tout afficher";
+  }
+}
+
+construireRail();
+const ancre = (location.hash || "").replace("#", "");
+afficher(tousExercices.some(e => e.id === ancre) ? ancre : tousExercices[0].id, false);
+</script>
+</body>
+</html>
